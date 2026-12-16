@@ -213,6 +213,11 @@
         padding: 10px 14px;
       }
       .btn svg { width: 17px; height: 17px; flex: none; }
+      .disclosure span { display: block; }
+      .disclosure span + span { margin-top: 2px; }
+      .btn-buy { flex-direction: column; gap: 2px; }
+      .btn-main { display: inline-flex; align-items: center; gap: 7px; }
+      .platform { font-size: 11.5px; font-weight: 600; line-height: 1.2; opacity: 0.88; }
       .btn-buy { background: var(--accent); color: var(--accent-ink); }
       .btn-buy:active { filter: brightness(0.92); }
       .btn-shorts { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); }
@@ -252,7 +257,7 @@
     </style>
   </head>
   <body>
-    <div class="disclosure">이 페이지는 제휴 링크를 포함하고 있어, 링크를 통해 구매하시면 일정액의 수수료를 제공받을 수 있습니다.</div>
+    <div class="disclosure"><span>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span><span>이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</span></div>
 
     <div class="wrap">
       <header class="hero">
@@ -290,7 +295,7 @@
 
       <footer>
         <a class="foot-channel" href="https://youtube.com/@begood-r9e" target="_blank" rel="noopener">Be Good 유튜브 채널</a>
-        <p>제품 정보와 가격은 판매처에서 최종 확인해 주세요.<br />이 페이지는 제휴 링크를 포함하고 있어, 링크를 통해 구매하시면 일정액의 수수료를 제공받을 수 있습니다.</p>
+        <p>제품 정보와 가격은 판매처에서 최종 확인해 주세요.<br />이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br />이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
       </footer>
     </div>
 
@@ -381,6 +386,12 @@
       var BAG_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8Z"/><path d="M8.5 10.5V6.8a3.5 3.5 0 0 1 7 0v3.7"/></svg>';
       var PLAY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>';
 
+      function platformOf(url) {
+        if (/coupang\.com/.test(url)) return "쿠팡 파트너스";
+        if (/naver\.(me|com)/.test(url)) return "네이버 쇼핑 커넥트";
+        return "제휴 링크";
+      }
+
       function cardHTML(item) {
         var products = item.products.map(function (p) {
           return '<p class="product">' + esc(p.name) +
@@ -397,7 +408,8 @@
             return '<span class="btn btn-disabled" aria-disabled="true">구매 링크 준비 중</span>';
           }
           return '<a class="btn btn-buy" href="' + esc(p.buyUrl) + '" target="_blank" rel="noopener sponsored">' +
-            BAG_ICON + esc(p.buyLabel || "구매 링크") + "</a>";
+            '<span class="btn-main">' + BAG_ICON + esc(p.buyLabel || "구매 링크") + "</span>" +
+            '<span class="platform">' + esc(platformOf(p.buyUrl)) + "</span></a>";
         }).join("");
 
         return '<article class="card">' +
