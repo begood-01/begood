@@ -255,6 +255,13 @@
         @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
       }
     </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D8JZRDXQH4"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-D8JZRDXQH4');
+    </script>
   </head>
   <body>
     <div class="disclosure"><span>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span><span>이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</span></div>
@@ -418,7 +425,9 @@
           if (!p.buyUrl) {
             return '<span class="btn btn-disabled" aria-disabled="true">구매 링크 준비 중</span>';
           }
-          return '<a class="btn btn-buy" href="' + esc(p.buyUrl) + '" target="_blank" rel="noopener sponsored">' +
+          return 'return '<a class="btn btn-buy" href="' + esc(p.buyUrl) + '" target="_blank" rel="noopener sponsored"' +
+  ' data-track="buy" data-no="' + item.no + '" data-name="' + esc(p.name) +
+  '" data-platform="' + esc(platformOf(p.buyUrl)) + '">' +
             '<span class="btn-main">' + BAG_ICON + esc(p.buyLabel || "구매 링크") + "</span>" +
             '<span class="platform">' + esc(platformOf(p.buyUrl)) + "</span></a>";
         }).join("");
@@ -433,7 +442,8 @@
             '<p class="video-title">' + PLAY_ICON + "<span>" + esc(item.videoTitle) + "</span></p>" +
           "</div>" +
           '<div class="actions">' + buyBtns +
-            '<a class="btn btn-shorts" href="' + esc(item.videoUrl) + '" target="_blank" rel="noopener">' +
+            '<a class="btn btn-shorts" href="' + esc(item.videoUrl) + '" target="_blank" rel="noopener"' +
+  ' data-track="shorts" data-no="' + item.no + '">' +
             PLAY_ICON + "쇼츠 보기</a>" +
           "</div>" +
         "</article>";
@@ -506,7 +516,18 @@
         renderChips();
         render();
       });
-
+      
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest("[data-track]");
+        if (!a || typeof gtag !== "function") return;
+        gtag("event", a.dataset.track === "buy" ? "product_click" : "shorts_click", {
+          item_no: a.dataset.no,
+          product_name: a.dataset.name || "",
+          platform: a.dataset.platform || "",
+          link_url: a.href
+        });
+      });
+      
       renderChips();
       render();
     </script>
