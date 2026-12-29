@@ -425,7 +425,7 @@
           if (!p.buyUrl) {
             return '<span class="btn btn-disabled" aria-disabled="true">구매 링크 준비 중</span>';
           }
-          return 'return '<a class="btn btn-buy" href="' + esc(p.buyUrl) + '" target="_blank" rel="noopener sponsored"' +
+          return '<a class="btn btn-buy" href="' + esc(p.buyUrl) + '" target="_blank" rel="noopener sponsored"' +
   ' data-track="buy" data-no="' + item.no + '" data-name="' + esc(p.name) +
   '" data-platform="' + esc(platformOf(p.buyUrl)) + '">' +
             '<span class="btn-main">' + BAG_ICON + esc(p.buyLabel || "구매 링크") + "</span>" +
